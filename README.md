@@ -28,7 +28,8 @@ slash commands, and the skill asks its questions with the question tool the agen
 
 - An AI agent that supports skills (a folder with a `SKILL.md`)
 - Git
-- Bash (on Windows, Git Bash)
+- Bash (on Windows, Git Bash) or PowerShell 5.1 or later. The skill uses Bash when it works and
+  falls back to PowerShell, with the same results
 
 The linters, test runners and other tools are the ones your project uses. The setup suggests them
 and only installs something after you confirm.
@@ -107,16 +108,19 @@ qa/
 │   ├── dimensions.md     what the reading review looks for
 │   └── tools.md          suggested tools by language
 ├── scripts/
-│   ├── context.sh        finds the project, its configuration (.agents/qa, or the older .claude/qa) and candidate base branches
-│   ├── detect.sh         detects languages and tooling
-│   └── scope.sh          lists the changed files against the base
+│   ├── context.sh / .ps1 finds the project, its configuration (.agents/qa, or the older .claude/qa) and candidate base branches
+│   ├── detect.sh / .ps1  detects languages and tooling
+│   └── scope.sh / .ps1   lists the changed files against the base
 ├── README.md
 └── LICENSE.md
 ```
 
 ## Status
 
-The scripts have been tried on Windows with Git Bash. They have not been tried on macOS or Linux.
+The Bash scripts have been tried on Windows with Git Bash. The PowerShell scripts have been tried on
+Windows PowerShell 5.1, and their output was compared with the Bash ones (identical, including the
+project key). Neither has been tried on macOS or Linux, and the PowerShell ones have not been tried on
+PowerShell 7 (`pwsh`).
 Reports of problems and contributions are welcome.
 
 ## License

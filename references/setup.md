@@ -27,6 +27,7 @@ language, removed config file).
 ```bash
 bash <skill>/scripts/detect.sh
 ```
+(or `detect.ps1`, in the version chosen in Phase 0 of `SKILL.md`)
 
 Also read the manifests it lists, the CI files, the `Makefile`/`Taskfile`/`scripts` and the rule
 documents. CI is the best source for the real commands. If the project already has its own review

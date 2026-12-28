@@ -39,12 +39,31 @@ apply throughout:
 
 ## Phase 0 — Context and mode
 
-The scripts are in `scripts/`, next to this file. Use the skill's base directory (`<skill>`) and run
-from inside the project:
+The scripts are in `scripts/`, next to this file, each in two versions with the same output:
+`name.sh` (Bash) and `name.ps1` (PowerShell). Use the skill's base directory (`<skill>`) and run them
+from inside the project.
+
+**Which version to run.** Prefer Bash. Pick once, at the start, and use the same one for every
+script in the run:
+
+1. Bash, if it works: `bash --version` runs **and** is not the WSL launcher (on Windows,
+   `C:\Windows\System32\bash.exe` and `...\WindowsApps\bash.exe` start WSL, a different
+   environment from the project's Windows git; Git Bash is the one to use). macOS and Linux
+   always qualify.
+2. Otherwise PowerShell: `pwsh` if it exists, else `powershell` (Windows PowerShell 5.1 is enough).
 
 ```bash
 bash <skill>/scripts/context.sh
 ```
+```powershell
+pwsh -NoProfile -File <skill>/scripts/context.ps1
+# without pwsh:  powershell -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/context.ps1
+```
+
+Everything below that says "run `scripts/x.sh`" means the version chosen here. The projects
+configuration and history are shared: both versions compute the same project key, so switching
+between them keeps the setup. If the execution policy or the permissions block a script, do not
+change the policy for the machine: report the check as "not verified" and say why.
 
 It reports the project root, where the configuration is (`CONFIG`), where the personal history is
 kept (`STATE`) and the branches that are candidates for the base. Configurations live in `.agents/qa/`;
@@ -75,6 +94,7 @@ Store the choice at the start of `base_history` in `STATE` (no duplicates, at mo
 ```bash
 bash <skill>/scripts/scope.sh <branch>
 ```
+(or `scope.ps1 <branch>`, as chosen in Phase 0)
 
 It prints the ref used, the merge base and the files: committed, in the working tree and new
 untracked ones. Read the warnings (fetch failed, local-only ref, branch behind the base) and repeat
