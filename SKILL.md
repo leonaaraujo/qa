@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Quality review of the changes that are not merged yet, for any project and stack — build, lint, style, tests and coverage, security, dead code, outdated comments and docs, typos, i18n, API and component documentation, error handling patterns. `/qa setup` configures the project (languages, linters, guidelines, code quality, tests, i18n, Swagger/OpenAPI, Storybook) and `/qa` reviews the branch against a base, produces a numbered report, fixes what you choose and closes with a summary. Use when the user runs /qa, asks to review the branch or the new code before a pull request, to "run QA", or to set up or change the project's quality rules.
+description: Quality review of the changes that are not merged yet, for any project and stack — build, lint, style, tests and coverage, security, dead code, outdated comments and docs, typos, i18n, API and component documentation, error handling patterns. `/qa setup` configures the project (languages, linters, guidelines, code quality, tests, i18n, Swagger/OpenAPI, Storybook) and `/qa` reviews the branch against a base, presents the numbered findings before any fix, fixes what you choose and closes with a final result. Use when the user runs /qa, asks to review the branch or the new code before a pull request, to "run QA", or to set up or change the project's quality rules.
 argument-hint: "[setup | <base-branch>]"
 ---
 
@@ -153,10 +153,12 @@ one with the base, the file list and the rules; confirm their findings before re
 The configuration may change the severity (`severity_overrides`). Confirm every item by reading the
 code. A doubt goes as WARNING, stating that it is a doubt. No findings is a legitimate result.
 
-## Phase 5 — Report
+## Phase 5 — Findings report
 
-In the `report_language`. Numbering is continuous across sections, because it is the number the
-person types later. An empty section is shown as clean.
+In the `report_language`. This report is presented **before asking which fixes to apply**, so the
+person sees every finding grouped by severity and knows what each number refers to. Numbering is
+continuous across sections, because it is the number the person types later. An empty section is
+shown as clean.
 
 ```
 ## QA — <branch> · <N> files · base: <ref> (<hash>)
@@ -184,10 +186,10 @@ _Out of scope:_ 2 old lint warnings in `src/legacy/`.
 
 ## Phase 6 — Confirm the fixes
 
-Ask, with multiple choice: *"Which items should I fix?"*, one option per
-category that has items, with the count in the label. The question says that, to pick individual
-items, just use "Other" and type the numbers (`1, 3`). If only one category has items, offer "Fix
-all" and "Fix nothing". With no findings, go to Phase 7.
+Only after showing the Phase 5 findings report, ask with multiple choice: *"Which items should I
+fix?"*, one option per category that has items, with the count in the label. The question says
+that, to pick individual items, just use "Other" and type the numbers (`1, 3`). If only one
+category has items, offer "Fix all" and "Fix nothing". With no findings, go to Phase 7.
 
 When applying:
 - follow the report order;
@@ -199,11 +201,21 @@ When applying:
 - at the end, run the affected checks again. A fix that breaks something else is corrected or
   undone, and that is stated.
 
-## Phase 7 — Final summary
+## Phase 7 — Final result report
 
-Always close with this summary, even if nothing was fixed:
+After applying (or skipping) the chosen fixes, always close with this second report — separate
+from the Phase 5 findings report — even if nothing was fixed, in the `report_language`:
 
 ```
+## QA final — <branch> · <N> files · base: <ref> (<hash>)
+
+| Check | Result |
+|---|---|
+| Build | ✅ |
+| Lint (eslint, prettier) | ✅ |
+| Tests + coverage | ✅ 214 passed · new lines 100% |
+| Security | ✅ |
+
 ## Summary
 **Fixed:** 1, 2 — what changed in each
 **Files changed now:** list (git diff --stat of what this run touched)
@@ -215,4 +227,5 @@ item that turned out to be a false positive, a side effect
 **Pending commit:** yes — nothing was committed
 ```
 
-A line with no content says "nothing".
+In the final report, the checks table shows the result after the fixes. A line with no content says
+"nothing".

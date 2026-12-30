@@ -82,9 +82,11 @@ reported as "not verified", never as passed.
 typos, security, error handling, silent failures, i18n, API and component documentation, test
 coverage, performance, data and migrations, dependencies and code smells.
 
-**Report.** Numbered findings, grouped as CRITICAL, WARNING and FORMATTING, each with `file:line`
-and a suggested fix. You pick what gets fixed, and a final summary lists what changed, what needs
-manual work and what went differently than expected.
+**Reports.** The review produces two separate reports: first, the numbered findings grouped as
+CRITICAL, WARNING and FORMATTING, each with its count, `file:line` and a suggested fix, shown
+before asking what to fix; then, after your choice is applied, a final report with the result of
+the checks and a summary of what changed, what needs manual work and what went differently than
+expected.
 
 ## Safety
 
